@@ -41,10 +41,10 @@ export const generate = async (data: Context): Promise<GeneratedReport> => {
     let phones    = await b.findByClientIds([client_id], lang);
     let addresses = await c.findByClientIds([client_id], lang);
     let header    = await h.getAll({id:1});
-    let footer    = await f.getAll({id:1});
+    let footer    = await f.getAll({filters:{id:1}});
     
     const body = processHTML(template[0].html, lang, client.rows[0], phones, addresses)
-    const j    = processHeaderFooter(header[0].html, footer[0].html, lang);
+    const j    = processHeaderFooter(header[0].html, footer.rows[0].html, lang);
 
     const z = {
         html  : body,

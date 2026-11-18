@@ -1,12 +1,11 @@
-import pool from '../../util/db/mysql.js';
 import { clients, Client } from '../../domain/schema/client.schema.js';
-import { SQL, selectAll } from 'sql-string-ts'
-import { RowDataPacket } from 'mysql2';
-import { CollectionResult } from '../../types/collection.type.js';
-import { Context } from '../../types/context.type.js';
-import { selectBuilder } from 'query-fragments';
+import Repository from './repository.js';
 
-type CLIENT = Client & RowDataPacket;
+export default class RClient extends Repository<Client> {
+    protected schema = clients;
+}
+
+/*type CLIENT = Client & RowDataPacket;
 type CountRow = RowDataPacket & { total: number; };
 
 export default class RClient {
@@ -43,4 +42,4 @@ export default class RClient {
         return { rows, total: Number(total[0]?.total ?? 0) };
     }
 
-}
+}*/

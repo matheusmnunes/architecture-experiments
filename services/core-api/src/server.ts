@@ -14,8 +14,7 @@ const host = process.env.API_HOST;
 const app    = new Koa();
 const router = new Router({
   prefix   : '/api/v1',
-  exclusive: true,
-  host     : `${host}:3000`
+  exclusive: true
 });
 
 

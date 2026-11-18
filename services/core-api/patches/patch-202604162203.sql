@@ -33,7 +33,7 @@ INSERT INTO states_params (id, text, uf, erased) VALUES
 -- ============================================================
 --  cities_params (100 cidades)
 -- ============================================================
-INSERT INTO cities_params (id, id_state, text, erased) VALUES
+INSERT INTO cities_params (id, state_id, text, erased) VALUES
     (1, 25, 'São Paulo', 0),
     (2, 19, 'Rio de Janeiro', 0),
     (3, 13, 'Belo Horizonte', 0),
@@ -243,7 +243,7 @@ INSERT INTO clients (id, name, email, cpf_cnpj, person_type, birth_date, active,
 -- ============================================================
 --  client_addresses
 -- ============================================================
-INSERT INTO clients_addresses (id_client, id_address_type, street, number, complement, reference, zip_code, id_city, id_state, erased) VALUES
+INSERT INTO clients_addresses (client_id, address_type_id, street, number, complement, reference, zip_code, city_id, state_id, erased) VALUES
     (1, 1, 'Av. Castelo Branco', '1040', NULL, NULL, '20596109', 79, 19, 0),
     (1, 2, 'Av. Centenário', '2808', NULL, 'Próximo à praça', '21720645', 85, 6, 0),
     (2, 1, 'Rua das Orquídeas', '6897', 'Apto 202', NULL, '42530255', 51, 13, 0),
@@ -380,7 +380,7 @@ INSERT INTO clients_addresses (id_client, id_address_type, street, number, compl
 -- ============================================================
 --  client_phones
 -- ============================================================
-INSERT INTO clients_phones (id_client, id_phone_type, number, main, erased) VALUES
+INSERT INTO clients_phones (client_id, phone_type_id, number, main, erased) VALUES
     (1, 1, '(96) 95778-7367', 1, 0),
     (2, 1, '(79) 96453-4180', 1, 0),
     (3, 1, '(85) 98159-6126', 1, 0),

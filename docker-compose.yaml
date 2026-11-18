@@ -46,7 +46,7 @@ services:
       MAX_POOL: ${MAX_POOL}
       ATM: ${ATM}
       ITM: ${ITM}
-      PDF_SERVER_PORT: ${PDF_SERVER_PORT}
+      SERVER_PORT: ${PDF_SERVER_PORT}
     ports:
       - ${DOCKER_PDF_PORTS}
     networks:

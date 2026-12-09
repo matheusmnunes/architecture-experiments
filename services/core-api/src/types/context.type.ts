@@ -15,3 +15,8 @@ export type Context = {
     limit: number;
   };
 };
+
+export type InsertContext<T> = {
+    body: T;
+    filters?: Context['filters'];
+};

@@ -1,14 +1,13 @@
 import pool from '../../util/db/mysql.js';
 import { SQL, empty, selectAll, type Schema } from 'sql-string-ts';
-import type { Pool, PoolConnection, RowDataPacket } from 'mysql2/promise';
-import { CollectionResult } from '../../types/collection.type.js';
+import type { Pool, PoolConnection, RowDataPacket, ResultSetHeader } from 'mysql2/promise';
+import { CollectionResult, CollectionInsert } from '../../types/collection.type.js';
 import { Context } from '../../types/context.type.js';
-import { selectBuilder, type EnumType, type Join, type Fragment } from 'query-fragments';
+import { selectBuilder, insertBuilder, type EnumType, type Join, type Fragment } from 'query-fragments';
 
 type SCHEMA<T> = T & RowDataPacket;
 type CountRow = RowDataPacket & { total: number; };
-
-export default abstract class Repository<T, TColumns extends EnumType = EnumType> {
+export default abstract class Repository<T, TInsert extends EnumType = EnumType, TColumns extends EnumType = EnumType> {
 
     protected abstract schema: Schema<TColumns>;
     protected conn: Pool | PoolConnection;
@@ -48,8 +47,15 @@ export default abstract class Repository<T, TColumns extends EnumType = EnumType
         return { rows, total: Number(total[0]?.total ?? 0) };
     }
 
-    insert = async (data: any) => {
-        //
+    insert = async ( body: TInsert ): Promise<number> => {
+        
+        const sql = insertBuilder()
+            .into(this.schema)
+            .values(body)
+            .build();
+        
+        const [result] = await this.conn.query<ResultSetHeader>(sql);
+        return result.insertId ;
     }
 
     update = async (data: any) => {

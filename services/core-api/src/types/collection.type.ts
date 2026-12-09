@@ -9,3 +9,12 @@ export type ServiceResult<T> = CollectionResult<T> & {
     limit: number;
   };
 };
+
+export type CollectionInsert = {
+  id: number;
+};
+
+export type InsertResult<TExtra = Record<string, unknown>> =
+    CollectionInsert & {
+        extra?: TExtra;
+    };

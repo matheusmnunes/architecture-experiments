@@ -17,6 +17,22 @@ export const getClientPhoneParamsDTO = z.object({
 
 export type GetClientPhoneParamsDTO = z.output<typeof getClientPhoneParamsDTO>;
 
+export const createClientPhoneDTO = clientPhoneSchemaBase
+    .pick({
+        client_id: true,
+        phone_type_id: true,
+        number: true,
+        main: true,
+    })
+    .required()
+    .strict();
+
+export type CreateClientPhoneDTO = z.output<typeof createClientPhoneDTO>;
+
+export const updateClientPhoneDTO = createClientPhoneDTO.partial({main: true, number: true, phone_type_id: true}).strict();
+
+export type UpdateClientPhoneDTO = z.output<typeof updateClientPhoneDTO>;
+
 //class Phone {
 //    constructor(data: PhoneResponseDTO) { }
 //}

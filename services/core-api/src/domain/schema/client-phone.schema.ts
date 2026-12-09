@@ -17,3 +17,7 @@ export const clients_phones = schema({ table: 'clients_phones', columns: columns
 
 export type ClientPhone = z.output<typeof clientPhoneSchemaBase>;
 
+export type ClientPhoneInsert = Pick< ClientPhone, 'client_id' | 'phone_type_id' | 'number' > & {
+    main?: number;
+};
+

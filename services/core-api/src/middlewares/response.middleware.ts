@@ -1,46 +1,20 @@
+// middlewares/response.middleware.ts
 import type { Middleware } from 'koa';
 import type { ZodType } from 'zod';
 
-
-type SuccessResponse = {
-  type: 'success';
-  total: number;
-  rows: unknown[];
-  pagination?: {
-    start: number;
-    limit: number;
-  };
-};
-
-type CollectionResult = {
-  rows: unknown[];
-  total: number;
-  pagination?: {
-    start: number;
-    limit: number;
-  };
-};
-
-export type HttpResponse = SuccessResponse;
-
-export const success = ( schema: ZodType<unknown[]>, result: CollectionResult ): HttpResponse => ({
-  type      : 'success',
-  total     : result.total,
-  rows      : schema.parse(result.rows),
-  pagination: result.pagination,
+export const success = <T extends object>( schema: ZodType<T>, result: unknown) => ({
+    type: 'success' as const,
+    data: schema.parse(result),
 });
 
-export const response: Middleware = async ( ctx, next ) => {
-  await next();
+export const response: Middleware = async (ctx, next) => {
+    await next();
 
-  const result = ctx.state.response as | HttpResponse | undefined;
+    const result = ctx.state.response;
+    if (!result || result.type !== 'success') return;
 
-  if (!result) return;
-
-  ctx.body = {
-    success: true,
-    total  : result.total,
-    rows   : result.rows,
-    ...(result.pagination && { pagination: result.pagination }),
-  };
+    ctx.body = {
+        ...result.data,
+        success: true,
+    };
 };

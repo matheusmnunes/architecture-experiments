@@ -1,8 +1,9 @@
 import type { RouterContext } from '@koa/router';
 import { success } from '../../middlewares/response.middleware.js';
+import { collectionDTO, insertResultDTO } from '../dtos/response.dto.js';
 import { 
     clientPhoneListResponseDTO, type GetClientPhoneParamsDTO,
-    createClientPhoneDTO , type CreateClientPhoneDTO
+    insertClientPhoneDTO , type InsertClientPhoneDTO
  } from '../dtos/client-phone.dto.js';
 import { get, insert} from '../services/client-phone.service.js';
 import { Context } from '../../types/context.type.js';
@@ -20,11 +21,11 @@ export const listPhones = async (ctx: RouterContext): Promise<void> => {
         },
     });
 
-    ctx.state.response = success(clientPhoneListResponseDTO, result);
+    ctx.state.response = success(collectionDTO(clientPhoneListResponseDTO), result);
 };
 
 export const insertPhone = async (ctx: RouterContext): Promise<void> => {
-    const body  = ctx.state.input.body as CreateClientPhoneDTO;
+    const body  = ctx.state.input.body as InsertClientPhoneDTO;
     const query = (ctx.state.input.query ?? {}) as Context;
 
     const result = await insert({
@@ -33,7 +34,7 @@ export const insertPhone = async (ctx: RouterContext): Promise<void> => {
     });
 
     ctx.status = 201;
-    ctx.body =  {success: true, ...result};
+    ctx.state.response =  success(insertResultDTO, result);
 }
 
 const getClientById = async (ctx: RouterContext,): Promise<void> => {

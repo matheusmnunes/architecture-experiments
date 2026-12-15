@@ -7,9 +7,9 @@ const paginationDTO = z.object({
 
 export const collectionDTO = <T extends z.ZodType>(rowsDTO: T) =>
     z.object({
-        rows: rowsDTO,
         total: z.number().int().nonnegative(),
         pagination: paginationDTO.optional(),
+        rows: rowsDTO        
     });
 
 export const insertResultDTO = z.object({
@@ -19,4 +19,5 @@ export const insertResultDTO = z.object({
 
 export const mutationResultDTO = z.object({
     affectedRows: z.number().int().nonnegative(),
+    extra: z.record(z.string(), z.unknown()).optional()
 });

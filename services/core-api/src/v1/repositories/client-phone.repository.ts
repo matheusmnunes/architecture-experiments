@@ -1,4 +1,4 @@
-import { clients_phones, ClientPhone, ClientPhoneInsert } from '../../domain/schema/client-phone.schema.js';
+import { clients_phones, ClientPhone, ClientPhoneInsert, ClientPhoneUpdate } from '../../domain/schema/client-phone.schema.js';
 import { Params } from '../../domain/schema/parameter.schema.js';
 import Repository from './repository.js';
 import { translator, next_i18nID } from '../../util/translation.util.js';
@@ -9,7 +9,9 @@ import { parameterTranslation } from '../../domain/schema/parameter-translation.
 
 type SCHEMA = ClientPhone & RowDataPacket;
 
-export default class RPhone extends Repository<ClientPhone & Pick<Params, 'text'>, ClientPhoneInsert> {
+export default class RPhone extends Repository<
+    ClientPhone & { type: Params['text'] }, ClientPhoneInsert, ClientPhoneUpdate
+> {
     protected schema = clients_phones;
 
     //protected schema = Object.assign(

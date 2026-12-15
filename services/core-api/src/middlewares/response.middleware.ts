@@ -14,7 +14,7 @@ export const response: Middleware = async (ctx, next) => {
     if (!result || result.type !== 'success') return;
 
     ctx.body = {
-        ...result.data,
         success: true,
+        ...result.data,
     };
 };

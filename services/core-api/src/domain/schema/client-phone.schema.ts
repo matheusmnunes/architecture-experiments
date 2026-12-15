@@ -21,3 +21,7 @@ export type ClientPhoneInsert = Pick< ClientPhone, 'client_id' | 'phone_type_id'
     main?: number;
 };
 
+export type ClientPhoneUpdate = Partial<
+    Pick<ClientPhone, 'phone_type_id' | 'number' | 'main'>
+>;
+

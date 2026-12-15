@@ -17,6 +17,12 @@ export type Context = {
 };
 
 export type InsertContext<T> = {
+    body: T
+};
+
+// Entrada do service
+export type UpdateContext<T> = {
+    id: number;
     body: T;
     filters?: Context['filters'];
 };

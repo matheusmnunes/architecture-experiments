@@ -18,3 +18,13 @@ export type InsertResult<TExtra = Record<string, unknown>> =
     CollectionInsert & {
         extra?: TExtra;
     };
+    
+
+export type CollectionUpdate = {
+  affectedRows: number;
+};
+
+export type UpdateResult<TExtra = Record<string, unknown>> =
+    CollectionUpdate & {
+        extra?: TExtra;
+    };

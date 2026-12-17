@@ -15,7 +15,6 @@ export default class RAddress extends Repository<ClientAddress & Pick<Params, 't
     protected schema = addresses;
 
     protected get joinsRaw() {
-        console.log(this.data.filters)
         return SQL` 
             INNER JOIN ${address_types}        ON ${address_types.id} = ${addresses.address_type_id}
             INNER JOIN parameter_translation t ON t.i18n_id = ${address_types.i18n_id} AND t.lang = ${bind(this.data.filters?.lang ?? 'pt-BR')}

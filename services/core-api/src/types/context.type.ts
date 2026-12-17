@@ -1,13 +1,10 @@
-type EnumType = Record<string, string | number>;
-
 export type Context = {
   search?: {
     value: string;
     properties: string;
   };
 
-  //filters?: Record<string, string | number | boolean | null>;
-  filters?: EnumType;
+  filters?: Record<string, string | number>;
   sort?: Array<{ property: string; direction: 'ASC' | 'DESC'; }>;
 
   pagination?: {
@@ -17,7 +14,7 @@ export type Context = {
 };
 
 export type InsertContext<T> = {
-    body: T
+    body: T;
 };
 
 // Entrada do service

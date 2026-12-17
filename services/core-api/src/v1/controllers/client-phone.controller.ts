@@ -34,7 +34,7 @@ export const listPhones = async (ctx: RouterContext): Promise<void> => {
 export const insertPhone = async (ctx: RouterContext): Promise<void> => {
     const body  = ctx.state.input.body as InsertClientPhoneDTO;
 
-    const result = await insertPhoneService(body);
+    const result = await insertPhoneService({ body });
 
     ctx.status = 201;
     ctx.state.response =  success(insertResultDTO, result);

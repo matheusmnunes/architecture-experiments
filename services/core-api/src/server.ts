@@ -8,8 +8,16 @@ import { response } from './middlewares/response.middleware.js';
 
 //import bodyParser from 'koa-bodyparser';
 
-const port = process.env.API_PORT;
+const port = Number(process.env.API_PORT);
 const host = process.env.API_HOST;
+
+if (!Number.isInteger(port) || port < 1 || port > 65535) {
+  throw new Error('API_PORT deve ser uma porta válida');
+}
+
+if (!host) {
+  throw new Error('API_HOST é obrigatório');
+}
 
 const app    = new Koa();
 const router = new Router({
@@ -36,6 +44,6 @@ router.stack.forEach((r: any) => {
   console.log(`Carregando rota: ${r.path} - ${r.methods}`);
 });
 
-app.listen(process.env.API_PORT, () => {
+app.listen(port, () => {
   console.log(`Server running on http://${host}:${port}`);
 });

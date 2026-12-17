@@ -3,9 +3,6 @@ import { z } from 'zod';
 
 const scalar = z.union([
   z.string(),
-  z.number(),
-  z.boolean(),
-  z.null(),
 ]);
 
 const search = z.object({

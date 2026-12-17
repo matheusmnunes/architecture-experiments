@@ -1,11 +1,8 @@
 import { clients_phones, ClientPhone, ClientPhoneInsert, ClientPhoneUpdate } from '../../domain/schema/client-phone.schema.js';
 import { Params } from '../../domain/schema/parameter.schema.js';
 import Repository from './repository.js';
-import { translator, next_i18nID } from '../../util/translation.util.js';
-import { SQL, bind, select } from 'sql-string-ts';
+import { SQL, bind } from 'sql-string-ts';
 import type {  RowDataPacket } from 'mysql2/promise';
-import { set } from 'sql-string-ts';
-import { parameterTranslation } from '../../domain/schema/parameter-translation.schema.js';
 
 type SCHEMA = ClientPhone & RowDataPacket;
 
@@ -13,11 +10,6 @@ export default class RPhone extends Repository<
     ClientPhone & { type: Params['text'] }, ClientPhoneInsert, ClientPhoneUpdate
 > {
     protected schema = clients_phones;
-
-    //protected schema = Object.assign(
-    //    set(clients_phones, {}),
-    //    { type: set(parameterTranslation, { alias: 't' }).text },
-    //);
 
     protected get joinsRaw() {
         return SQL` INNER JOIN phone_type_params p ON p.id = ${clients_phones.phone_type_id}
@@ -28,7 +20,6 @@ export default class RPhone extends Repository<
         return [SQL`t.text AS type`];
     }
    
-    //temporario
     async findByClientIds(clientIds: number[], lang: string): Promise<SCHEMA[]> {
         if (clientIds.length === 0) {
             return [];

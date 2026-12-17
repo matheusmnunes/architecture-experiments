@@ -1,5 +1,5 @@
 import { ServiceResult, InsertResult, MutationResult } from '../../types/collection.type.js';
-import { Context, UpdateContext } from '../../types/context.type.js';
+import { Context, InsertContext, UpdateContext } from '../../types/context.type.js';
 import RPhone from '../repositories/client-phone.repository.js';
 import type { InsertClientPhoneDTO, ClientPhoneResponseDTO, UpdateClientPhoneDTO} from '../dtos/client-phone.dto.js';
 
@@ -18,7 +18,7 @@ export const get = async (query: Context): Promise<ServiceResult<ClientPhoneResp
     return { ...result, pagination };
  }
 
-export const insertPhone = async (body: InsertClientPhoneDTO): Promise<InsertResult> => {
+export const insertPhone = async ({ body }: InsertContext<InsertClientPhoneDTO>): Promise<InsertResult> => {
    let phone = new RPhone();
    const id = await phone.insert(body);
    return { id };

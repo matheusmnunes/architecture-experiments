@@ -9,8 +9,8 @@ export const clientPhoneResponseDTO =
         .omit({ erased: true })
         .extend({type:z.string().optional()});
 
-// Tipo estático atualmente derivado do schema base, incluindo erased e sem type.
-export type ClientPhoneResponseDTO = z.output<typeof clientPhoneSchemaBase>
+// Tipo do telefone após a validação de saída, sem erased e com type opcional.
+export type ClientPhoneResponseDTO = z.output<typeof clientPhoneResponseDTO>;
 
 // Valida apenas o array de telefones; total e pagination ficam no collectionDTO.
 export const clientPhoneListResponseDTO = z.array(clientPhoneResponseDTO);
@@ -44,19 +44,18 @@ export type InsertClientPhoneDTO = z.output<typeof insertClientPhoneDTO>;
 
 //====================== UPDATE DTOs ======================
 
-// Valida o body de atualização: mantém client_id obrigatório e os outros três opcionais.
+// Valida o body de atualização: aceita parcialmente os campos editáveis, sem client_id.
 // Continua rejeitando campos extras; o id do telefone deve ser validado separadamente na rota.
-export const updateClientPhoneDTO = insertClientPhoneDTO.partial({main: true, number: true, phone_type_id: true}).omit({client_id: true}).strict();
+export const updateClientPhoneDTO = insertClientPhoneDTO
+    .omit({client_id: true})
+    .partial()
+    .strict()
+    .refine(body => Object.values(body).some(value => value !== undefined), {
+        message: 'Informe ao menos um campo para atualização',
+    });
 
 // Tipo do body após a validação de atualização; não inclui os parâmetros da URL.
 export type UpdateClientPhoneDTO = z.output<typeof updateClientPhoneDTO>;
-
-export const clientPhoneIdParamsDTO = z.object({
-    id: z.coerce.number().int().positive()
-}).strict();
-
-export type ClientPhoneIdParamsDTO =
-    z.output<typeof clientPhoneIdParamsDTO>;
 
 //====================== DELETE DTOs ======================
 

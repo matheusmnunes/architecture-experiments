@@ -1,13 +1,18 @@
 import type { RouterContext } from '@koa/router';
 import { success } from '../../middlewares/response.middleware.js';
 import { collectionDTO, insertResultDTO, mutationResultDTO } from '../dtos/response.dto.js';
+import type { IdParamsDTO } from '../dtos/request.dto.js';
 import { 
     clientPhoneListResponseDTO, type GetClientPhoneParamsDTO,
     type InsertClientPhoneDTO,
-    type UpdateClientPhoneDTO,
-    type ClientPhoneIdParamsDTO
+    type UpdateClientPhoneDTO
  } from '../dtos/client-phone.dto.js';
-import { get, insert, update} from '../services/client-phone.service.js';
+import {
+    get,
+    insertPhone as insertPhoneService,
+    updatePhone as updatePhoneService,
+    deletePhone as deletePhoneService,
+} from '../services/client-phone.service.js';
 import { Context } from '../../types/context.type.js';
 
 export const listPhones = async (ctx: RouterContext): Promise<void> => {
@@ -29,40 +34,33 @@ export const listPhones = async (ctx: RouterContext): Promise<void> => {
 export const insertPhone = async (ctx: RouterContext): Promise<void> => {
     const body  = ctx.state.input.body as InsertClientPhoneDTO;
 
-    const result = await insert( body );
+    const result = await insertPhoneService(body);
 
     ctx.status = 201;
     ctx.state.response =  success(insertResultDTO, result);
 }
 
 export const updatePhone = async (ctx: RouterContext): Promise<void> => {
-    const params = ctx.state.input.params as ClientPhoneIdParamsDTO;
+    const params = ctx.state.input.params as IdParamsDTO;
     const body  = ctx.state.input.body as UpdateClientPhoneDTO;
     const query = (ctx.state.input.query ?? {}) as Context;
 
-    const result = await update({
+    const result = await updatePhoneService({
         body,
         id: params.id,
         filters: query.filters,
     });
 
-    ctx.status = 201;
+    ctx.status = 200;
     ctx.state.response =  success(mutationResultDTO, result);
 }
 
-const getClientById = async (ctx: RouterContext,): Promise<void> => {
-    const params = ctx.state.input.params as GetClientPhoneParamsDTO;
+export const deletePhone = async (ctx: RouterContext): Promise<void> => {
+    const params = ctx.state.input.params as IdParamsDTO;
 
-    const result = await get({
-        filters: {
-            id: params.client_id
-        },
-        pagination: {
-            start: 0,
-            limit: 1
-        }
-    });
+    const result = await deletePhoneService(params.id);
 
-    ctx.state.response = success(clientPhoneListResponseDTO, result);
-};
+    ctx.status = 200;
+    ctx.state.response =  success(mutationResultDTO, result);
+}
 

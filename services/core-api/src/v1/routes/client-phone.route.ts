@@ -1,6 +1,7 @@
 import { validate } from '../../middlewares/validate.middleware.js';
-import { getClientPhoneParamsDTO, insertClientPhoneDTO, updateClientPhoneDTO, clientPhoneIdParamsDTO } from '../dtos/client-phone.dto.js';
-import { listPhones, insertPhone, updatePhone } from '../controllers/client-phone.controller.js';
+import { getClientPhoneParamsDTO, insertClientPhoneDTO, updateClientPhoneDTO } from '../dtos/client-phone.dto.js';
+import { listPhones, insertPhone, updatePhone, deletePhone } from '../controllers/client-phone.controller.js';
+import { idParamsDTO } from '../dtos/request.dto.js';
 
 const phone = (router: any) => 
     router
@@ -9,7 +10,8 @@ const phone = (router: any) =>
         .post('/phone', validate({ body: insertClientPhoneDTO }), insertPhone)
         .put('/phone/:id', validate({ 
             body: updateClientPhoneDTO, 
-            params: clientPhoneIdParamsDTO 
+            params: idParamsDTO 
         }), updatePhone)
+        .delete('/phone/:id', validate({ params: idParamsDTO }), deletePhone);
 
 export default phone;

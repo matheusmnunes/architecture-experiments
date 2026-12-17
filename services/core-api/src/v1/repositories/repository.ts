@@ -1,13 +1,13 @@
 import pool from '../../util/db/mysql.js';
 import { SQL, empty, selectAll, type Schema } from 'sql-string-ts';
 import type { Pool, PoolConnection, RowDataPacket, ResultSetHeader } from 'mysql2/promise';
-import { CollectionResult, CollectionInsert } from '../../types/collection.type.js';
+import { CollectionResult } from '../../types/collection.type.js';
 import { Context } from '../../types/context.type.js';
 import { selectBuilder, insertBuilder, updateBuilder, type EnumType, type Join, type Fragment } from 'query-fragments';
 
 type SCHEMA<T> = T & RowDataPacket;
 type CountRow = RowDataPacket & { total: number; };
-export default abstract class Repository<T, TInsert extends EnumType, TUpdate extends EnumType, TColumns extends EnumType = EnumType> {
+export default abstract class Repository<T, TInsert extends EnumType = EnumType, TUpdate extends Partial<EnumType> = Partial<TInsert>, TColumns extends EnumType = EnumType> {
 
     protected abstract schema: Schema<TColumns>;
     protected conn: Pool | PoolConnection;
@@ -59,10 +59,21 @@ export default abstract class Repository<T, TInsert extends EnumType, TUpdate ex
     }
 
     update = async (body: TUpdate, filters: EnumType): Promise<number> => {
-        
+        const data: EnumType = {};
+
+        for (const key of Object.keys(body)) {
+            const value = body[key];
+
+            if (value !== undefined) data[key] = value;
+        }
+
+        if (Object.keys(data).length === 0) {
+            throw new Error('Nenhum campo informado para atualização');
+        }
+
         const sql = updateBuilder()
             .table(this.schema)
-            .set(body)
+            .set(data)
             .where(filters)
                 .end()
             .build();
@@ -71,18 +82,15 @@ export default abstract class Repository<T, TInsert extends EnumType, TUpdate ex
         return result.affectedRows;
     }
 
-    /*async findByIds(clientIds: number[], lang: string): Promise<SCHEMA[]> {
-        if (clientIds.length === 0) {
-            return [];
-        }
-
-        const sql = SQL`SELECT cp.*, t.text AS type FROM clients_phones cp
-                    INNER JOIN phone_type_params pt ON pt.id = cp.phone_type_id
-                    INNER JOIN parameter_translation t ON t.i18n_id = pt.i18n_id AND t.lang = ${bind(lang)}
-                    WHERE cp.client_id IN (${clientIds})`;
-
-        const [rows] = await this.conn.query<PHONE[]>(sql);
-        return rows;
-    }*/
+    softDelete = async (filters: EnumType): Promise<number> => {
+        const sql = updateBuilder()
+            .table(this.schema)
+            .set({ erased: 1 })
+            .where(filters)
+                .end()
+            .build();
+        const [result] = await this.conn.query<ResultSetHeader>(sql);
+        return result.affectedRows;
+    }
 
 }

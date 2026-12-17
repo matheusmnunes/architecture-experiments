@@ -20,11 +20,11 @@ export type InsertResult<TExtra = Record<string, unknown>> =
     };
     
 
-export type CollectionUpdate = {
+export type MutationResultData = {
   affectedRows: number;
 };
 
-export type UpdateResult<TExtra = Record<string, unknown>> =
-    CollectionUpdate & {
+export type MutationResult<TExtra = Record<string, unknown>> =
+    MutationResultData & {
         extra?: TExtra;
     };
